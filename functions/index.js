@@ -58,8 +58,8 @@ export async function onRequestGet(context) {
   let rewriter = new HTMLRewriter()
     .on('link[rel="canonical"]', setAttr('href', `${origin}/`))
     .on('meta[property="og:url"]', setAttr('content', `${origin}/`))
-    .on('meta[property="og:image"]', setAttr('content', `${origin}/assets/img/icon-512.png`))
-    .on('meta[name="twitter:image"]', setAttr('content', `${origin}/assets/img/icon-512.png`))
+    .on('meta[property="og:image"]', setAttr('content', `${origin}/assets/img/og-image.jpg`))
+    .on('meta[name="twitter:image"]', setAttr('content', `${origin}/assets/img/og-image.jpg`))
     .on('script#structured-data', setText(JSON.stringify(structuredData(origin, latest))));
 
   if (latest) {
