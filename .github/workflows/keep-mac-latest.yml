@@ -1,0 +1,33 @@
+# Keeps the newest Mac release (tag v*) marked "Latest", whatever was published last.
+# The Mac app's updater and the download buttons read the latest release; an Android release (android-v*) must
+# never take that place. Runs whenever a release is published or edited, on a push here, or by hand.
+name: keep-mac-latest
+
+on:
+  release:
+    types: [published, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: keep-mac-latest
+
+jobs:
+  latest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mark the newest Mac release as latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mac=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 100 \
+            --json tagName --jq '[.[].tagName | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))] | sort_by(ltrimstr("v") | split(".") | map(tonumber)) | last // empty')
+          if [ -z "$mac" ]; then echo "No Mac release yet."; exit 0; fi
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)
+          if [ "$latest" = "$mac" ]; then echo "$mac is already the latest release."; exit 0; fi
+          echo "Latest was ${latest:-none}; marking $mac as latest."
+          gh release edit "$mac" --repo "$GITHUB_REPOSITORY" --latest
