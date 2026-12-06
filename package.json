@@ -1,0 +1,13 @@
+{
+  "name": "nekohub-site",
+  "private": true,
+  "description": "The NekoHub download page (index.html), styled with Tailwind CSS.",
+  "scripts": {
+    "build": "tailwindcss -i src/site.css -o assets/css/site.css --minify",
+    "watch": "tailwindcss -i src/site.css -o assets/css/site.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

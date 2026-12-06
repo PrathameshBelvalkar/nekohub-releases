@@ -1,0 +1,104 @@
+/* The NekoHub download page: Material 3 Expressive in Tailwind.
+   Colours are the Android app's own dark scheme (designsystem ColorSchemes.kt). Build: npm run build */
+@import "tailwindcss";
+@source "../index.html";
+@source "../assets/js/site.js";
+
+@theme {
+  --font-sans: "Roboto Flex", ui-sans-serif, system-ui, sans-serif;
+  --color-surface: #141218;
+  --color-surface-lowest: #0f0d13;
+  --color-surface-low: #1d1b20;
+  --color-surface-container: #211f26;
+  --color-surface-high: #2b2930;
+  --color-surface-highest: #36343b;
+  --color-primary: #d0bcff;
+  --color-on-primary: #381e72;
+  --color-primary-container: #4f378b;
+  --color-on-primary-container: #eaddff;
+  --color-secondary-container: #4a4458;
+  --color-on-secondary-container: #e8def8;
+  --color-tertiary: #efb8c8;
+  --color-tertiary-container: #633b48;
+  --color-on-tertiary-container: #ffd8e4;
+  --color-on-surface: #e6e0e9;
+  --color-on-surface-variant: #cac4d0;
+  --color-outline: #938f99;
+  --color-outline-variant: #49454f;
+  --color-android: #3ddc84;
+  /* M3 Expressive spring, fast spatial */
+  --ease-spring: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; color-scheme: dark; }
+  body { @apply bg-surface text-on-surface font-sans antialiased; }
+  ::selection { @apply bg-primary-container text-on-primary-container; }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  /* State layer: hover 8%, pressed 12% of the content colour */
+  :is(.state, .btn, .icon-btn, .group-toggle > button) { position: relative; isolation: isolate; }
+  :is(.state, .btn, .icon-btn, .group-toggle > button)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity 150ms; z-index: -1; pointer-events: none; }
+  :is(.state, .btn, .icon-btn, .group-toggle > button):hover::after { opacity: 0.08; }
+  :is(.state, .btn, .icon-btn, .group-toggle > button):active::after { opacity: 0.12; }
+
+  /* Buttons: round, and the shape morphs toward square when pressed (M3 Expressive) */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide whitespace-nowrap select-none;
+    transition: border-radius 350ms var(--ease-spring), background-color 150ms; }
+  .btn:active { border-radius: 12px; }
+  .btn-s { @apply h-10 px-4 text-sm; }
+  .btn-m { @apply h-14 px-6 text-base; }
+  .btn-l { @apply h-24 px-12 text-2xl gap-3; }
+  .btn-filled { @apply bg-primary text-on-primary; }
+  .btn-tonal { @apply bg-secondary-container text-on-secondary-container; }
+  .btn-outlined { @apply border border-outline-variant text-on-surface-variant; }
+  .btn-text { @apply text-primary px-3; }
+  .icon-btn { @apply inline-flex items-center justify-center rounded-full shrink-0; transition: border-radius 350ms var(--ease-spring); }
+  .icon-btn:active { border-radius: 12px; }
+
+  /* Split button: inner corners 4px, outer round */
+  /* Outer radius is half the height, never rounded-full: an infinite radius makes CSS scale every
+     corner down, which flattens the 4px inner corners. --r is set per size. */
+  .split { @apply inline-flex gap-0.5; --r: 28px; }
+  /* Leading: outer round, inner 4px, a little less padding on the inside (Figma: pl 24, pr 18) */
+  .split > :first-child { @apply pr-[18px]; border-radius: var(--r) 4px 4px var(--r); }
+  /* Trailing: 0.86 × height wide, inner 4px, outer round, icon nudged 2px off centre toward the leading button */
+  .split > [data-split-toggle] { @apply px-0 aspect-[0.86/1]; border-radius: 4px var(--r) var(--r) 4px; }
+  .split > [data-split-toggle] > svg { @apply -translate-x-0.5; }
+  .split > .btn:active { border-radius: 12px; }
+
+  .chip { @apply inline-flex h-8 items-center gap-2 rounded-lg border border-outline-variant px-4 text-sm font-medium tracking-wide text-on-surface; }
+  .chip-icon { @apply pl-2; }
+
+  /* Connected button group: 2px gaps, inner 8px, the selected toggle fully round */
+  .group-toggle > button { @apply inline-flex h-10 items-center gap-1.5 bg-secondary-container px-3.5 text-sm sm:h-12 sm:gap-2 sm:px-5 sm:text-[15px] font-medium tracking-wide text-on-secondary-container;
+    border-radius: 8px; transition: border-radius 350ms var(--ease-spring), background-color 200ms; }
+  .group-toggle { --r: 20px; }
+  @media (width >= 40rem) { .group-toggle { --r: 24px; } }
+  .group-toggle > button:first-child { border-radius: var(--r) 8px 8px var(--r); }
+  .group-toggle > button:last-child { border-radius: 8px var(--r) var(--r) 8px; }
+  .group-toggle > button[aria-pressed="true"] { @apply bg-primary text-on-primary; border-radius: var(--r); }
+  .group-toggle > button .check { display: none; }
+  .group-toggle > button[aria-pressed="true"] .check { display: block; }
+
+  /* Segmented list: 2px gaps, outer 20px, inner 4px */
+  .seg > * { @apply rounded-[4px] bg-surface-high; }
+  .seg > :first-child { border-top-left-radius: 20px; border-top-right-radius: 20px; }
+  .seg > :last-child { border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+
+  .shape { @apply fill-current; aspect-ratio: 1; height: auto; overflow: visible; }
+  .clip-cookie12 { clip-path: url(#clip-cookie12); }
+  .clip-cookie9 { clip-path: url(#clip-cookie9); }
+
+  .phone { @apply rounded-[13%/6%] border border-outline-variant bg-surface-lowest p-2.5 shadow-2xl shadow-black/50; }
+  .phone > img { @apply w-full rounded-[11%/5%]; }
+
+  .headline { @apply text-[32px] leading-10 font-semibold tracking-tight lg:text-5xl lg:leading-[56px]; }
+}
