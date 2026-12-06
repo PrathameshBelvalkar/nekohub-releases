@@ -30,25 +30,30 @@
   };
 
   // Works without the API: the links already point at the newest build when the page was published.
-  fillMenus([{ version: document.querySelector('[data-version]')?.textContent || '1.3.0', apk: document.querySelector('[data-apk-link]')?.href, date: '' }]);
+  fillMenus([{ version: document.querySelector('[data-version]')?.textContent || '', apk: document.querySelector('[data-apk-link]')?.href, date: '' }]);
 
-  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers: { Accept: 'application/vnd.github+json' } })
+  // The site's own /api/releases (cached by Cloudflare) first; GitHub's API, which limits each IP to
+  // 60 calls an hour, only if that fails (e.g. when the page is opened from a plain file or another host).
+  const fromSite = () => fetch('/api/releases', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const fromGitHub = () => fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers: { Accept: 'application/vnd.github+json' } })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((list) => list
+      .filter((r) => !r.draft && !r.prerelease && r.tag_name.startsWith('android-v'))
+      .map((r) => {
+        const apk = r.assets.find((a) => a.name.endsWith('.apk'));
+        return apk && { version: r.tag_name.slice('android-v'.length), apk: apk.browser_download_url, name: apk.name, notes: r.html_url, published: r.published_at };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true })));
+
+  fromSite()
+    .catch(fromGitHub)
     .then((list) => {
-      const releases = list
-        .filter((r) => !r.draft && !r.prerelease && r.tag_name.startsWith('android-v'))
-        .map((r) => {
-          const apk = r.assets.find((a) => a.name.endsWith('.apk'));
-          return apk && {
-            version: r.tag_name.slice('android-v'.length),
-            apk: apk.browser_download_url,
-            name: apk.name,
-            notes: r.html_url,
-            date: new Date(r.published_at).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }),
-          };
-        })
-        .filter(Boolean)
-        .sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }));
+      const releases = list.map((r) => ({
+        ...r,
+        date: new Date(r.published).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }),
+      }));
       if (!releases.length) return;
       const latest = releases[0];
       $$('[data-apk-link]').forEach((a) => (a.href = latest.apk));
