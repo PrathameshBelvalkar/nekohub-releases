@@ -102,3 +102,15 @@
 
   .headline { @apply text-[32px] leading-10 font-semibold tracking-tight lg:text-5xl lg:leading-[56px]; }
 }
+
+/* Demo video player (Video.js 10 skin, loaded on first play): the site's Material 3 colours */
+video-player { display: contents; }
+.demo-skin {
+  --media-accent-color: var(--color-primary);
+  --media-accent-text-color: var(--color-on-primary);
+  --media-border-color: transparent;
+  --media-border-radius: 24px;
+  --media-focus-ring-color: var(--color-primary);
+  --media-font-family: inherit;
+}
+@media (min-width: 64rem) { .demo-skin { --media-border-radius: 40px; } }

@@ -4,10 +4,14 @@
   "description": "The NekoHub download page (index.html), styled with Tailwind CSS.",
   "scripts": {
     "build": "tailwindcss -i src/site.css -o assets/css/site.css --minify",
-    "watch": "tailwindcss -i src/site.css -o assets/css/site.css --watch"
+    "watch": "tailwindcss -i src/site.css -o assets/css/site.css --watch",
+    "video": "sh scripts/encode-hls.sh",
+    "player": "esbuild src/player.js --bundle --format=esm --minify --target=es2022 --outfile=assets/js/vendor/videojs-player.js"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.0",
+    "@videojs/html": "^10.8.0",
+    "esbuild": "^0.28.2",
     "tailwindcss": "^4.1.0"
   }
 }
