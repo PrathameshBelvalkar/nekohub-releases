@@ -124,4 +124,27 @@
   $$('[data-scroll]').forEach((btn) => btn.addEventListener('click', () => {
     carousel.scrollBy({ left: Number(btn.dataset.scroll) * carousel.clientWidth * 0.8, behavior: 'smooth' });
   }));
+  /* Demo video: a Video.js 10 player streaming HLS (adaptive quality). The player bundle loads on the
+     first press of play, so it costs nothing for people who never watch. */
+  const demoPlay = document.querySelector('[data-demo-play]');
+  let demoReady = null;
+  if (demoPlay) {
+    demoPlay.addEventListener('click', async () => {
+      demoPlay.disabled = true;
+      try {
+        demoReady ||= import('./vendor/videojs-player.js')
+          .then(() => Promise.all(['video-player', 'video-skin', 'hls-video'].map((t) => customElements.whenDefined(t))))
+          .catch((e) => { demoReady = null; throw e; });
+        await demoReady;
+        const video = document.querySelector('[data-demo-video]');
+        video.preload = 'auto';
+        demoPlay.hidden = true;
+        await video.play();
+      } catch (err) {
+        console.error('Demo video failed to start', err);
+        demoPlay.disabled = false;
+        demoPlay.hidden = false;
+      }
+    });
+  }
 })();

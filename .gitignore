@@ -2,3 +2,6 @@ node_modules/
 .playwright-mcp/
 .DS_Store
 .wrangler/
+
+# Source video: too big for Cloudflare Pages (25 MiB per file); the site serves assets/video/hls/
+assets/video/nekohub-showreel.mp4
