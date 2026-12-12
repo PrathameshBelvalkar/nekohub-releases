@@ -21,7 +21,7 @@ const structuredData = (origin, latest) => ({
       '@id': `${origin}/#app`,
       name: 'NekoHub',
       url: `${origin}/`,
-      description: 'A free Android app for ASMR, manga, hentai and JAV: one library, a background player, a manga reader and Ask Nekohub.',
+      description: 'A free Android app for ASMR, manga, hentai and JAV: the NekoMix reels feed, a background player, a manga reader and one library.',
       operatingSystem: 'Android 8.0+',
       applicationCategory: 'MultimediaApplication',
       contentRating: '18+',
@@ -29,6 +29,7 @@ const structuredData = (origin, latest) => ({
       image: `${origin}/assets/img/icon-512.png`,
       screenshot: [
         `${origin}/assets/screens/11-player.webp`,
+        `${origin}/assets/screens/15-nekomix-asmr.webp`,
         `${origin}/assets/screens/05-manga-reader.webp`,
         `${origin}/assets/screens/13-ask-answer.webp`,
         `${origin}/assets/screens/14-library.webp`,

@@ -78,7 +78,7 @@
   .chip-icon { @apply pl-2; }
 
   /* Connected button group: 2px gaps, inner 8px, the selected toggle fully round */
-  .group-toggle > button { @apply inline-flex h-10 items-center gap-1.5 bg-secondary-container px-3.5 text-sm sm:h-12 sm:gap-2 sm:px-5 sm:text-[15px] font-medium tracking-wide text-on-secondary-container;
+  .group-toggle > button { @apply inline-flex h-10 items-center gap-1 bg-secondary-container px-2 text-[13px] sm:h-12 sm:gap-2 sm:px-5 sm:text-[15px] font-medium tracking-wide text-on-secondary-container;
     border-radius: 8px; transition: border-radius 350ms var(--ease-spring), background-color 200ms; }
   .group-toggle { --r: 20px; }
   @media (width >= 40rem) { .group-toggle { --r: 24px; } }
