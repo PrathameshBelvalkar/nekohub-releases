@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NekoHub for Android: ASMR, manga, hentai and JAV in one app</title>
-  <meta name="description" content="NekoHub is a free Android app for ASMR, manga, hentai and JAV: one library, a background player, a manga reader and Ask Nekohub. 18+ only.">
+  <meta name="description" content="NekoHub is a free Android app for ASMR, manga, hentai and JAV: the NekoMix reels feed, a background player, a manga reader and one library. 18+ only.">
   <meta name="theme-color" content="#141218">
   <meta name="rating" content="adult">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="assets/img/og-image.jpg">
   <meta name="twitter:image:alt" content="NekoHub for Android: the player and Ask Nekohub on two phones">
   <!-- Filled in with absolute URLs and the newest version by functions/index.js -->
-  <script type="application/ld+json" id="structured-data">{"@context":"https://schema.org","@type":"MobileApplication","name":"NekoHub","operatingSystem":"Android 8.0+","applicationCategory":"MultimediaApplication","contentRating":"18+","softwareVersion":"1.4.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json" id="structured-data">{"@context":"https://schema.org","@type":"MobileApplication","name":"NekoHub","operatingSystem":"Android 8.0+","applicationCategory":"MultimediaApplication","contentRating":"18+","softwareVersion":"2.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icon-32.png">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,6 +83,7 @@
       <span class="text-xl font-medium lg:text-[22px]">NekoHub</span>
     </a>
     <nav class="mx-auto hidden items-center gap-1 lg:flex" aria-label="Sections">
+      <a href="#nekomix" class="btn btn-s btn-text">NekoMix</a>
       <a href="#features" class="btn btn-s btn-text">Features</a>
       <a href="#demo" class="btn btn-s btn-text">Demo</a>
       <a href="#screenshots" class="btn btn-s btn-text">Screenshots</a>
@@ -93,10 +94,10 @@
       <a href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases" class="icon-btn hidden size-10 border border-outline-variant text-on-surface-variant lg:inline-flex" aria-label="All releases on GitHub">
         <svg class="size-5"><use href="#ic-github"/></svg>
       </a>
-      <a data-apk-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/download/android-v1.4.0/NekoHub-1.4.0-android.apk" class="btn btn-s btn-filled hidden lg:inline-flex">
+      <a data-apk-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/download/android-v2.0.0/NekoHub-2.0.0-android.apk" class="btn btn-s btn-filled hidden lg:inline-flex">
         <svg class="size-5"><use href="#ic-download"/></svg>Download APK
       </a>
-      <a data-apk-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/download/android-v1.4.0/NekoHub-1.4.0-android.apk" class="icon-btn size-10 bg-primary text-on-primary lg:hidden" aria-label="Download APK">
+      <a data-apk-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/download/android-v2.0.0/NekoHub-2.0.0-android.apk" class="icon-btn size-10 bg-primary text-on-primary lg:hidden" aria-label="Download APK">
         <svg class="size-5"><use href="#ic-download"/></svg>
       </a>
       <button type="button" id="menu-button" class="icon-btn size-12 text-on-surface-variant lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -106,6 +107,7 @@
   </div>
   <!-- Mobile menu -->
   <nav id="menu" hidden class="mx-4 mb-3 rounded-[28px] bg-surface-container p-2 shadow-xl shadow-black/40 lg:hidden" aria-label="Sections">
+    <a href="#nekomix" class="state flex h-14 items-center rounded-full px-5 text-base font-medium">NekoMix</a>
     <a href="#features" class="state flex h-14 items-center rounded-full px-5 text-base font-medium">Features</a>
     <a href="#demo" class="state flex h-14 items-center rounded-full px-5 text-base font-medium">Demo</a>
     <a href="#screenshots" class="state flex h-14 items-center rounded-full px-5 text-base font-medium">Screenshots</a>
@@ -123,7 +125,7 @@
   <div class="flex flex-col items-start gap-6 lg:gap-7">
     <span class="chip chip-icon bg-surface-high border-transparent">
       <svg class="size-[18px] text-android"><use href="#ic-android"/></svg>
-      <span>Android 8.0+ · Version <span data-version>1.4.0</span> · Free</span>
+      <span>Android 8.0+ · Version <span data-version>2.0.0</span> · Free</span>
     </span>
     <h1 class="text-[50px] leading-[54px] font-bold tracking-[-0.025em] lg:text-[84px] lg:leading-[88px]">
       Late night.<br><span class="text-primary">Headphones on.</span>
@@ -134,7 +136,7 @@
     </p>
     <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
       <div class="split relative" data-split>
-        <a data-apk-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/download/android-v1.4.0/NekoHub-1.4.0-android.apk" class="btn btn-m btn-filled flex-1 sm:flex-none">
+        <a data-apk-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/download/android-v2.0.0/NekoHub-2.0.0-android.apk" class="btn btn-m btn-filled flex-1 sm:flex-none">
           <svg class="size-6"><use href="#ic-download"/></svg>Download APK
         </a>
         <button type="button" class="btn btn-m btn-filled" aria-label="Other versions" aria-haspopup="menu" aria-expanded="false" data-split-toggle>
@@ -148,7 +150,7 @@
     </div>
     <p class="flex items-center gap-2 text-sm tracking-wide text-on-surface-variant">
       <svg class="size-[18px] shrink-0"><use href="#ic-info"/></svg>
-      <span><span data-apk-name class="hidden sm:inline">NekoHub-1.4.0-android.apk · </span>Not on Google Play · SHA-256 on GitHub</span>
+      <span><span data-apk-name class="hidden sm:inline">NekoHub-2.0.0-android.apk · </span>Not on Google Play · SHA-256 on GitHub</span>
     </p>
   </div>
 
@@ -158,6 +160,28 @@
     <svg class="shape absolute bottom-[3%] left-0 w-[22%] text-secondary-container"><use href="#shape-sunny"/></svg>
     <div class="phone absolute left-[20%] top-[6%] w-[48%]"><img src="assets/screens/11-player.webp" alt="" width="720" height="1600" fetchpriority="high"></div>
     <div class="phone absolute left-[58%] top-[30%] w-[38%]"><img src="assets/screens/13-ask-answer.webp" alt="" width="720" height="1600"></div>
+  </div>
+</section>
+
+<!-- NekoMix -->
+<section id="nekomix" class="mx-auto max-w-[1200px] px-4 pb-20 lg:px-0 lg:pb-40" aria-labelledby="nekomix-title">
+  <div class="grid overflow-hidden rounded-[32px] bg-primary-container text-on-primary-container lg:h-[640px] lg:grid-cols-[500px_1fr] lg:rounded-[48px]">
+    <div class="relative z-10 flex flex-col items-start p-6 pt-8 lg:justify-center lg:p-14 lg:pr-0">
+      <p class="text-sm font-semibold tracking-wide opacity-80">New in 2.0</p>
+      <h2 id="nekomix-title" class="mt-2 text-[40px] leading-[44px] font-bold tracking-tight lg:mt-3 lg:text-[64px] lg:leading-[68px]">Meet NekoMix</h2>
+      <p class="mt-4 text-base leading-6 opacity-85 lg:text-lg lg:leading-7">One feed that shuffles all four sources. Swipe up for the next ASMR track, manga, hentai clip, JAV trailer or news story.</p>
+      <ul class="mt-6 flex flex-col gap-3 text-[15px] leading-[22px] lg:text-base lg:leading-6">
+        <li class="flex gap-3"><svg class="size-6 shrink-0"><use href="#ic-play"/></svg>Audio and video play a random 30-second loop</li>
+        <li class="flex gap-3"><svg class="size-6 shrink-0"><use href="#ic-library"/></svg>Save a reel and find it again in your library</li>
+        <li class="flex gap-3"><svg class="size-6 shrink-0"><use href="#ic-check"/></svg>Hide what you don’t like and see fewer of its kind</li>
+      </ul>
+    </div>
+    <div class="relative h-[400px] lg:h-auto" aria-hidden="true">
+      <svg class="shape absolute left-1/2 top-[4%] w-[420px] -translate-x-1/2 text-primary opacity-20 lg:w-[640px]"><use href="#shape-cookie12"/></svg>
+      <div class="phone absolute left-[5%] top-[22%] w-[34%] lg:top-[24%] lg:w-[220px]"><img src="assets/screens/16-nekomix-manga.webp" alt="" width="720" height="1600" loading="lazy"></div>
+      <div class="phone absolute right-[5%] top-[22%] w-[34%] lg:top-[24%] lg:w-[220px]"><img src="assets/screens/19-nekomix-news.webp" alt="" width="720" height="1600" loading="lazy"></div>
+      <div class="phone absolute left-1/2 top-[5%] w-[42%] -translate-x-1/2 lg:top-[9%] lg:w-[270px]"><img src="assets/screens/15-nekomix-asmr.webp" alt="" width="720" height="1600" loading="lazy"></div>
+    </div>
   </div>
 </section>
 
@@ -216,9 +240,10 @@
 <section id="screenshots" class="pb-20 lg:pb-40" aria-labelledby="shots-title">
   <div class="mx-auto max-w-[1200px] px-4 lg:px-0">
     <h2 id="shots-title" class="headline text-center">See it on your phone</h2>
-    <p class="mt-3 text-center text-base text-on-surface-variant lg:text-lg">Real screens from NekoHub 1.3.0.</p>
+    <p class="mt-3 text-center text-base text-on-surface-variant lg:text-lg">Real screens from NekoHub on a Pixel 8.</p>
     <div class="group-toggle mt-7 flex justify-center gap-0.5 lg:mt-10" role="group" aria-label="Filter screenshots">
       <button type="button" aria-pressed="true" data-filter="all"><svg class="check size-[18px]"><use href="#ic-check"/></svg>All</button>
+      <button type="button" aria-pressed="false" data-filter="nekomix"><svg class="check size-[18px]"><use href="#ic-check"/></svg>NekoMix</button>
       <button type="button" aria-pressed="false" data-filter="asmr"><svg class="check size-[18px]"><use href="#ic-check"/></svg>ASMR</button>
       <button type="button" aria-pressed="false" data-filter="manga"><svg class="check size-[18px]"><use href="#ic-check"/></svg>Manga</button>
       <button type="button" aria-pressed="false" data-filter="hentai"><svg class="check size-[18px]"><use href="#ic-check"/></svg>Hentai</button>
@@ -227,6 +252,42 @@
   </div>
   <div class="relative mx-auto mt-8 max-w-[1200px] lg:mt-10">
     <ul id="carousel" class="flex snap-x snap-mandatory gap-2 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] lg:gap-3 lg:scroll-px-0 lg:px-0" aria-label="Screenshots">
+      <li data-cat="nekomix" class="w-[200px] shrink-0 snap-start lg:w-[270px]">
+        <figure>
+          <img src="assets/screens/15-nekomix-asmr.webp" alt="A NekoMix reel playing ASMR on a spinning record" width="720" height="1600" loading="lazy" class="w-full rounded-[24px] bg-surface-container lg:rounded-[28px]">
+          <figcaption class="mt-3 px-1 text-sm font-medium text-on-surface-variant">NekoMix: ASMR</figcaption>
+        </figure>
+      </li>
+      <li data-cat="nekomix" class="w-[200px] shrink-0 snap-start lg:w-[270px]">
+        <figure>
+          <img src="assets/screens/16-nekomix-manga.webp" alt="A NekoMix reel with a manga cover" width="720" height="1600" loading="lazy" class="w-full rounded-[24px] bg-surface-container lg:rounded-[28px]">
+          <figcaption class="mt-3 px-1 text-sm font-medium text-on-surface-variant">NekoMix: manga</figcaption>
+        </figure>
+      </li>
+      <li data-cat="nekomix" class="w-[200px] shrink-0 snap-start lg:w-[270px]">
+        <figure>
+          <img src="assets/screens/17-nekomix-hentai.webp" alt="A NekoMix reel playing a hentai episode" width="720" height="1600" loading="lazy" class="w-full rounded-[24px] bg-surface-container lg:rounded-[28px]">
+          <figcaption class="mt-3 px-1 text-sm font-medium text-on-surface-variant">NekoMix: hentai</figcaption>
+        </figure>
+      </li>
+      <li data-cat="nekomix" class="w-[200px] shrink-0 snap-start lg:w-[270px]">
+        <figure>
+          <img src="assets/screens/18-nekomix-trailer.webp" alt="A NekoMix reel playing a JAV trailer" width="720" height="1600" loading="lazy" class="w-full rounded-[24px] bg-surface-container lg:rounded-[28px]">
+          <figcaption class="mt-3 px-1 text-sm font-medium text-on-surface-variant">NekoMix: JAV trailer</figcaption>
+        </figure>
+      </li>
+      <li data-cat="nekomix" class="w-[200px] shrink-0 snap-start lg:w-[270px]">
+        <figure>
+          <img src="assets/screens/19-nekomix-news.webp" alt="A NekoMix reel with JAV news" width="720" height="1600" loading="lazy" class="w-full rounded-[24px] bg-surface-container lg:rounded-[28px]">
+          <figcaption class="mt-3 px-1 text-sm font-medium text-on-surface-variant">NekoMix: JAV news</figcaption>
+        </figure>
+      </li>
+      <li data-cat="nekomix" class="w-[200px] shrink-0 snap-start lg:w-[270px]">
+        <figure>
+          <img src="assets/screens/20-nekomix-saved.webp" alt="The grid of reels saved from NekoMix" width="720" height="1600" loading="lazy" class="w-full rounded-[24px] bg-surface-container lg:rounded-[28px]">
+          <figcaption class="mt-3 px-1 text-sm font-medium text-on-surface-variant">NekoMix: saved</figcaption>
+        </figure>
+      </li>
       <li data-cat="asmr" class="w-[200px] shrink-0 snap-start lg:w-[270px]">
         <figure>
           <img src="assets/screens/01-asmr-home.webp" alt="The ASMR home with popular works" width="720" height="1600" loading="lazy" class="w-full rounded-[24px] bg-surface-container lg:rounded-[28px]">
@@ -314,7 +375,7 @@
     </ul>
   </div>
   <div class="mx-auto mt-4 flex max-w-[1200px] items-center justify-between px-4 lg:mt-5 lg:px-0">
-    <p class="text-sm tracking-wide text-on-surface-variant"><span id="shot-count">14</span> screens · Pixel 8 · NekoHub 1.3.0</p>
+    <p class="text-sm tracking-wide text-on-surface-variant"><span id="shot-count">20</span> screens · Pixel 8</p>
     <div class="flex gap-2">
       <button type="button" class="icon-btn size-10 bg-secondary-container text-on-secondary-container lg:size-12" aria-label="Previous screenshots" data-scroll="-1"><svg class="size-6"><use href="#ic-chevL"/></svg></button>
       <button type="button" class="icon-btn size-10 bg-secondary-container text-on-secondary-container lg:size-12" aria-label="Next screenshots" data-scroll="1"><svg class="size-6"><use href="#ic-chevR"/></svg></button>
@@ -393,10 +454,10 @@
     <div class="flex flex-col items-start">
       <img src="assets/img/icon-256.webp" alt="NekoHub app icon" width="112" height="112" class="clip-cookie12 size-[88px] lg:size-28">
       <h3 class="mt-5 text-[28px] font-semibold tracking-tight lg:mt-6 lg:text-[40px]">NekoHub for Android</h3>
-      <p class="mt-1 text-[15px] text-on-surface-variant lg:text-[17px]">Version <span data-version>1.4.0</span> · Android 8.0 or newer · Free</p>
+      <p class="mt-1 text-[15px] text-on-surface-variant lg:text-[17px]">Version <span data-version>2.0.0</span> · Android 8.0 or newer · Free</p>
       <div class="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:mt-8">
         <div class="split relative" data-split>
-          <a data-apk-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/download/android-v1.4.0/NekoHub-1.4.0-android.apk" class="btn btn-m btn-filled flex-1 sm:flex-none">
+          <a data-apk-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/download/android-v2.0.0/NekoHub-2.0.0-android.apk" class="btn btn-m btn-filled flex-1 sm:flex-none">
             <svg class="size-6"><use href="#ic-download"/></svg>Download APK
           </a>
           <button type="button" class="btn btn-m btn-filled" aria-label="Other versions" aria-haspopup="menu" aria-expanded="false" data-split-toggle><svg class="size-6"><use href="#ic-expand"/></svg></button>
@@ -406,7 +467,7 @@
           <svg class="size-6"><use href="#ic-github"/></svg>All versions
         </a>
       </div>
-      <p class="mt-4 text-[13px] tracking-wide text-on-surface-variant"><span data-apk-name>NekoHub-1.4.0-android.apk</span> · check it with the SHA-256 in the <a data-notes-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/tag/android-v1.4.0" class="text-primary underline-offset-2 hover:underline">release notes</a></p>
+      <p class="mt-4 text-[13px] tracking-wide text-on-surface-variant"><span data-apk-name>NekoHub-2.0.0-android.apk</span> · check it with the SHA-256 in the <a data-notes-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/tag/android-v2.0.0" class="text-primary underline-offset-2 hover:underline">release notes</a></p>
     </div>
     <ol class="seg flex flex-col gap-0.5" aria-label="Install in three steps">
       <li class="flex gap-4 p-5">
@@ -464,7 +525,7 @@
   </div>
   <h2 id="cta-title" class="mx-auto mt-4 max-w-[1000px] text-[40px] leading-[46px] font-bold tracking-tight lg:text-[64px] lg:leading-[72px]">Put your <span class="text-primary">headphones</span> on.</h2>
   <div class="split relative mt-8 inline-flex lg:[--r:48px]" data-split>
-    <a data-apk-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/download/android-v1.4.0/NekoHub-1.4.0-android.apk" class="btn btn-m btn-filled lg:h-24 lg:pl-12 lg:pr-9 lg:text-2xl lg:gap-3">
+    <a data-apk-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/download/android-v2.0.0/NekoHub-2.0.0-android.apk" class="btn btn-m btn-filled lg:h-24 lg:pl-12 lg:pr-9 lg:text-2xl lg:gap-3">
       <svg class="size-6 lg:size-8"><use href="#ic-download"/></svg>Download APK
     </a>
     <button type="button" class="btn btn-m btn-filled lg:h-24" aria-label="Other versions" aria-haspopup="menu" aria-expanded="false" data-split-toggle><svg class="size-6 lg:size-8"><use href="#ic-expand"/></svg></button>
@@ -485,7 +546,7 @@
           <li class="chip chip-icon"><svg class="size-[18px] text-primary"><use href="#ic-library"/></svg>4 sources</li>
           <li class="chip chip-icon"><svg class="size-[18px] text-primary"><use href="#ic-check"/></svg>Free, no account</li>
           <li class="chip chip-icon"><svg class="size-[18px] text-android"><use href="#ic-android"/></svg>Android 8.0+</li>
-          <li class="chip chip-icon"><svg class="size-[18px] text-primary"><use href="#ic-update"/></svg>Version <span data-version>1.4.0</span></li>
+          <li class="chip chip-icon"><svg class="size-[18px] text-primary"><use href="#ic-update"/></svg>Version <span data-version>2.0.0</span></li>
         </ul>
         <a href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases?q=android-v&amp;expanded=true" class="btn btn-m btn-outlined"><svg class="size-6"><use href="#ic-github"/></svg>All versions</a>
       </div>
@@ -505,9 +566,9 @@
     <div class="grid gap-7 border-outline-variant lg:mt-2 lg:grid-cols-[1fr_560px] lg:items-center lg:border-t lg:pt-10">
       <nav class="grid grid-cols-3 gap-4 lg:gap-0" aria-label="Footer">
         <div class="flex flex-col gap-3 lg:gap-3.5"><p class="text-[13px] font-semibold tracking-wide text-primary lg:text-sm">App</p>
-          <a data-apk-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/download/android-v1.4.0/NekoHub-1.4.0-android.apk" class="text-sm text-on-surface-variant hover:text-on-surface lg:text-[15px]">Download APK</a>
+          <a data-apk-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/download/android-v2.0.0/NekoHub-2.0.0-android.apk" class="text-sm text-on-surface-variant hover:text-on-surface lg:text-[15px]">Download APK</a>
           <a href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases?q=android-v&amp;expanded=true" class="text-sm text-on-surface-variant hover:text-on-surface lg:text-[15px]">All versions</a>
-          <a data-notes-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/tag/android-v1.4.0" class="text-sm text-on-surface-variant hover:text-on-surface lg:text-[15px]">Release notes</a></div>
+          <a data-notes-link href="https://github.com/PrathameshBelvalkar/nekohub-releases/releases/tag/android-v2.0.0" class="text-sm text-on-surface-variant hover:text-on-surface lg:text-[15px]">Release notes</a></div>
         <div class="flex flex-col gap-3 lg:gap-3.5"><p class="text-[13px] font-semibold tracking-wide text-primary lg:text-sm">Help</p>
           <a href="#install" class="text-sm text-on-surface-variant hover:text-on-surface lg:text-[15px]">Install guide</a>
           <a href="#faq" class="text-sm text-on-surface-variant hover:text-on-surface lg:text-[15px]">FAQ</a>

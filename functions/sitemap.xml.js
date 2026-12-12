@@ -2,7 +2,7 @@
 import { getReleases } from './_lib/releases.js';
 import { siteOrigin } from './_lib/site.js';
 
-const SCREENS = ['01-asmr-home', '05-manga-reader', '11-player', '13-ask-answer', '14-library'];
+const SCREENS = ['01-asmr-home', '05-manga-reader', '11-player', '13-ask-answer', '14-library', '15-nekomix-asmr'];
 
 export async function onRequestGet(context) {
   const origin = siteOrigin(context.request, context.env);
