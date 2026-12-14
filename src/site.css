@@ -136,10 +136,10 @@
   .source-shots { display: flex; gap: 16px; align-items: flex-start; height: 380px; margin-inline: calc(clamp(28px, 4.5vw, 64px) * -1); padding-inline: clamp(28px, 4.5vw, 64px); overflow: auto hidden; scrollbar-width: none; }
   .source-shots .phone { flex: 0 0 210px; }
   @media (width >= 64rem) {
-    .source { grid-template-columns: 340px minmax(0, 1fr); height: 600px; }
+    .source { grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 600px; }
     .source-copy { align-self: end; padding-bottom: 64px; }
     .source-shots { justify-content: flex-end; height: 100%; margin: 0; padding: 0; overflow: visible; }
-    .source-shots .phone { flex-basis: 262px; }
+    .source-shots .phone { flex: 0 1 262px; min-width: 0; }
     .source-shots .phone:nth-child(2) { margin-top: 72px; }
     .source-shots .phone:nth-child(3) { margin-top: 24px; }
   }
