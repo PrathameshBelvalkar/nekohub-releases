@@ -1,4 +1,4 @@
-// NekoHub download page: latest APK from GitHub, split-button menus, screenshot filter, mobile menu.
+// Both looks of the NekoHub download page (index.html and classic.html): latest APK from GitHub, split-button menus, source tabs, NekoMix phone, mobile menu.
 (() => {
   const REPO = 'PrathameshBelvalkar/nekohub-releases';
   const ALL = `https://github.com/${REPO}/releases?q=android-v&expanded=true`;
@@ -10,18 +10,15 @@
       const items = releases.slice(0, 5).map((r, i) => {
         const a = document.createElement('a');
         a.href = r.apk;
-        a.className = 'state flex h-12 items-center justify-between gap-4 px-4 text-sm text-on-surface';
         const v = document.createElement('span');
         v.textContent = `Version ${r.version}`;
         const d = document.createElement('span');
-        d.className = 'text-xs text-on-surface-variant';
         d.textContent = i === 0 ? 'Latest' : r.date;
         a.append(v, d);
         return a;
       });
       const all = document.createElement('a');
       all.href = ALL;
-      all.className = 'state mt-1 flex h-12 items-center border-t border-outline-variant px-4 text-sm text-primary';
       all.textContent = 'All versions on GitHub';
       items.push(all);
       items.forEach((a) => a.setAttribute('role', 'menuitem'));
@@ -106,7 +103,57 @@
     if (!menu.hidden) { setMenu(false); menuBtn.focus(); }
   });
 
+  /* Look switch: remember the choice, and keep the place on the page */
+  $$('[data-look]').forEach((a) => a.addEventListener('click', () => {
+    a.hash = location.hash;
+    try { localStorage.setItem('look', a.dataset.look); } catch { /* private mode: the link still works */ }
+  }));
+
+  /* Sources: one panel at a time. Without JavaScript every panel shows, one under the other. */
+  const tabs = $$('[role="tab"]');
+  const showSource = (tab, focus) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      panel.classList.toggle('enter', on && panel.hidden);
+      panel.hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => showSource(tab));
+    tab.addEventListener('keydown', (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      showSource(tabs[(to + tabs.length) % tabs.length], true);
+    });
+  });
+  if (tabs.length) showSource(tabs[0]);
+
+  /* NekoMix phone: swipe it, scroll it, or use the arrows */
+  const feed = document.getElementById('reels');
+  const reelName = document.getElementById('reel-name');
+  const steps = $$('[data-reel-step]');
+  if (feed) {
+  const reelAt = () => Math.round(feed.scrollTop / feed.clientHeight);
+  const updateReel = () => {
+    const at = reelAt();
+    const name = feed.children[at]?.dataset.reel;
+    if (name && reelName.textContent !== name) reelName.textContent = name;
+    steps.forEach((b) => (b.disabled = Number(b.dataset.reelStep) < 0 ? at === 0 : at === feed.children.length - 1));
+  };
+  feed.addEventListener('scroll', updateReel, { passive: true });
+  steps.forEach((b) => b.addEventListener('click', () => {
+    feed.scrollTo({ top: (reelAt() + Number(b.dataset.reelStep)) * feed.clientHeight, behavior: 'smooth' });
+  }));
+  updateReel();
+  }
+
   /* Screenshots: filter with the connected button group, page with prev/next */
+  // Classic page only
   const carousel = document.getElementById('carousel');
   const count = document.getElementById('shot-count');
   $$('[data-filter]').forEach((btn) => btn.addEventListener('click', () => {
